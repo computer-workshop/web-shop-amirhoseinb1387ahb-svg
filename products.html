@@ -40,22 +40,24 @@
       </nav>
       <h1>همه محصولات</h1>
     </section>
+
     <section>
-      <input type="search" placeholder="جستجو در محصولات...">
+      <input type="search" id="search" placeholder="جستجو در محصولات...">
       <button type="button"> جستجو</button>
 
       <div>
-        <button type="button">همه</button>
-        <button type="button">تجهیزات فیلم‌برداری</button>
-        <button type="button">نورپردازی استودیو</button>
-        <button type="button">تجهیزات تدوین و صدا</button>
+        <button type="button" data-category="all">همه</button>
+        <button type="button" data-category="filming">تجهیزات فیلم‌برداری</button>
+        <button type="button" data-category="lighting">نورپردازی استودیو</button>
+        <button type="button" data-category="editing">تجهیزات تدوین و صدا</button>
       </div>
     </section>
+
     <section>
       <h2>لیست محصولات</h2>
 
       <div>
-        <article>
+        <article class="product-card" data-id="1" data-category="filming">
           <span>۲۰٪ تخفیف</span>
           <a href="product.html">
             <img src="images/product-1.jpg" alt="دوربین فیلم‌برداری ۴K سونی">
@@ -69,7 +71,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="2" data-category="lighting">
           <span>۱۵٪ تخفیف</span>
           <a href="product.html">
             <img src="images/product-2.jpg" alt="نور استودیویی LED ۲۰۰ وات">
@@ -83,7 +85,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="3" data-category="editing">
           <a href="product.html">
             <img src="images/product-3.jpg" alt="میکروفون بی‌سیم یقه‌ای">
           </a>
@@ -93,7 +95,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="4" data-category="filming">
           <a href="product.html">
             <img src="images/product-4.jpg" alt="سه‌پایه هیدرولیک حرفه‌ای">
           </a>
@@ -103,7 +105,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="5" data-category="lighting">
           <a href="product.html">
             <img src="images/product-5.jpg" alt="سافت‌باکس ۹۰ سانتی‌متری">
           </a>
@@ -113,7 +115,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="6" data-category="filming">
           <a href="product.html">
             <img src="images/product-6.jpg" alt="مانیتور ۷ اینچی فیلم‌برداری">
           </a>
@@ -123,7 +125,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="7" data-category="editing">
           <a href="product.html">
             <img src="images/product-7.jpg" alt="مانیتورینگ صدا استودیویی">
           </a>
@@ -133,7 +135,7 @@
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="8" data-category="editing">
           <a href="product.html">
             <img src="images/product-8.jpg" alt="کارت حافظه پرسرعت ۲۵۶ گیگ">
           </a>
@@ -144,8 +146,7 @@
         </article>
       </div>
     </section>
-
-    </main>
+  </main>
 
   <footer>
     <div>
