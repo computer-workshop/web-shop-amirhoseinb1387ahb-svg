@@ -11,7 +11,19 @@ body {
   font-family: var(--font-family);
   color: var(--text-color);
   background-color: var(--bg-color);
+  line-height: 1.6;
 }
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -23,7 +35,11 @@ a {
   text-decoration: none;
 }
 
+/* هدر */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,19 +58,115 @@ header nav ul {
   margin: 0;
   padding: 0;
 }
-/* چیدمان شبکه‌ای برای بخش‌های چندستونی و کارت‌ها */
-section > div {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+
+/* بنر هیرو در صفحه خانه */
+main section:first-of-type img {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 16px auto 0;
 }
 
-/* استایل جدول‌ها (سبد خرید و سفارش‌ها) */
+/* گرید چندستونی برای همه کانتینرهای کارت‌ها (دسته‌بندی‌ها، پیشنهاد ویژه، همه محصولات) */
+.categories-grid,
+.products-grid,
+section > div:has(> a),
+section > div:has(> div),
+section > div:has(> article) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+/* استایل کارت‌ها */
+.category-card,
+.product-card,
+section > div > a,
+section > div > div,
+section > div > article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100% !important;
+  max-width: 100% !important;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+/* کادر عکس‌ها: کاملاً متناسب و بدون برش نواری */
+.category-card img,
+.product-card img,
+section > div > a img,
+section > div > div img,
+section > div > article img {
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* عکس‌های کوچک جدول سبد خرید */
+#cart-items img {
+  width: 72px !important;
+  height: 72px !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  margin-bottom: 0 !important;
+}
+
+#cart-items td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* نوار جستجو و دکمه‌های فیلتر در صفحه محصولات */
+input[type="search"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+button[data-category],
+input[type="search"] + button {
+  display: inline-block;
+  width: auto !important;
+  padding: 8px 14px;
+  margin: 0 0 10px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* استایل جدول‌ها */
 table {
   width: 100%;
   border-collapse: collapse;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 th,
@@ -69,7 +181,7 @@ th {
   font-weight: bold;
 }
 
-/* استایل فرم‌ها (صفحه پرداخت) */
+/* استایل فرم‌ها */
 form > div {
   margin-bottom: 14px;
 }
@@ -80,9 +192,10 @@ label {
   font-weight: bold;
 }
 
-input,
 select,
-textarea {
+textarea,
+input[type="text"],
+input[type="tel"] {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border-color);
@@ -92,14 +205,12 @@ textarea {
   background-color: var(--card-bg);
   color: var(--text-color);
 }
-/* چسباندن هدر به بالای صفحه هنگام اسکرول */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+
+input[type="radio"] {
+  width: auto;
 }
 
-/* حرکت نرم برای هاور کارت‌ها و دکمه‌ها */
+/* هاور نرم */
 article,
 button,
 a {
@@ -107,13 +218,13 @@ a {
 }
 
 article:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
-/* فوتر مشترک */
+/* فوتر */
 footer {
   margin-top: 40px;
-  padding: 24px 16px;
+  padding: 24px 20px;
   background-color: var(--card-bg);
   border-top: 1px solid var(--border-color);
 }
@@ -124,60 +235,31 @@ footer nav ul {
   padding: 0;
 }
 
-/* تنظیمات واکنش‌گرا برای صفحه‌های کوچک‌تر */
-@media (max-width: 768px) {
+/* تبلت و موبایل */
+@media (max-width: 900px) {
+  .categories-grid,
+  .products-grid,
+  section > div:has(> a),
+  section > div:has(> div),
+  section > div:has(> article) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
   header {
     padding: 12px 16px;
   }
 
-  section > div {
-    grid-template-columns: 1fr;
+  main {
+    padding: 16px 14px;
   }
-}
-/* قانون عمومی برای مهار اندازه همه عکس‌ها */
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
 
-/* بنر اصلی صفحه خانه */
-main section:first-of-type img {
-  width: 100%;
-  max-width: 900px;
-  max-height: 420px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-inline: auto;
-}
-
-/* عکس‌های بخش دسته‌بندی‌ها */
-section img[src*="cat-"] {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* عکس‌های کارت‌های محصول در صفحه خانه و محصولات */
-.product-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* عکس‌های کوچک داخل جدول سبد خرید */
-#cart-items img {
-  width: 72px;
-  height: 72px;
-  object-fit: cover;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-#cart-items td a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  .categories-grid,
+  .products-grid,
+  section > div:has(> a),
+  section > div:has(> div),
+  section > div:has(> article) {
+    grid-template-columns: 1fr !important;
+  }
 }
