@@ -330,3 +330,18 @@ header nav a.active {
   border-bottom: 2px solid var(--accent-color);
   padding-bottom: 4px;
 }
+/* دکمه‌ها */
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
