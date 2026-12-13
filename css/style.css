@@ -310,3 +310,10 @@ footer nav ul {
   font-size: 36px;
   margin-bottom: 8px;
 }
+/* لینک صفحهٔ جاری در منوی هدر */
+header nav a.active {
+  color: var(--accent-color);
+  font-weight: bold;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 4px;
+}
