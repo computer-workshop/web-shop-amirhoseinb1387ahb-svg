@@ -112,15 +112,7 @@ main nav a:hover {
   text-decoration: underline;
 }
 
-/* حلقهٔ فوکوس برای کسانی که با کیبورد کار می‌کنند */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 2px;
-}
+
 
 
 /* ==========================================================
