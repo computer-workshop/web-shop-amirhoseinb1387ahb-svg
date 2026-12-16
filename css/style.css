@@ -134,3 +134,50 @@ footer nav ul {
     grid-template-columns: 1fr;
   }
 }
+/* قانون عمومی برای مهار اندازه همه عکس‌ها */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* بنر اصلی صفحه خانه */
+main section:first-of-type img {
+  width: 100%;
+  max-width: 900px;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-inline: auto;
+}
+
+/* عکس‌های بخش دسته‌بندی‌ها */
+section img[src*="cat-"] {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* عکس‌های کارت‌های محصول در صفحه خانه و محصولات */
+.product-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* عکس‌های کوچک داخل جدول سبد خرید */
+#cart-items img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+#cart-items td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
