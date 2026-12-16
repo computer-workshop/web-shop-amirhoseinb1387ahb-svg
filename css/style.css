@@ -1,23 +1,6 @@
-/* ==========================================================
-   style.css — فروشگاه ریوا (پروژهٔ وب، فاز اول)
-   فقط یک فایل CSS برای همهٔ صفحه‌ها.
 
-   فهرست بخش‌ها:
-   ۱. متغیرها            ۲. استایل پایه          ۳. هدر
-   ۴. دکمه‌ها و انیمیشن   ۵. صفحهٔ اصلی          ۶. کارت محصول
-   ۷. صفحهٔ محصولات      ۸. جزئیات محصول        ۹. سبد خرید و جدول‌ها
-   ۱۰. فرم‌ها            ۱۱. فوتر               ۱۲. پیام‌های خالی (فاز ۲)
-   ۱۳. ریسپانسیو
-   ========================================================== */
-
-
-/* ==========================================================
-   ۱. متغیرها
-   همهٔ رنگ‌ها و فونت‌ها اینجا تعریف می‌شوند و بقیهٔ فایل
-   فقط با var(--اسم) از آن‌ها استفاده می‌کند.
-   ========================================================== */
 :root {
-  /* رنگ‌ها */
+
   --bg-color: #f5f7fa;
   --card-bg: #ffffff;
   --text-color: #1f2937;
@@ -28,24 +11,18 @@
   --white-color: #ffffff;
   --overlay-color: rgba(15, 23, 42, 0.55);
 
-  /* سایه‌ها */
   --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.14);
 
-  /* فونت */
+
   --font-family: Tahoma, Arial, sans-serif;
 
-  /* گردی گوشه‌ها */
+
   --radius: 12px;
   --radius-sm: 8px;
 }
 
 
-/* ==========================================================
-   ۲. استایل پایه
-   ========================================================== */
-
-/* padding و border داخل عرض و ارتفاع حساب شوند */
 *,
 *::before,
 *::after {
@@ -60,7 +37,7 @@ body {
   line-height: 1.7;
 }
 
-/* محتوای اصلی وسط صفحه و حداکثر ۱۲۴۰ پیکسل */
+
 main {
   max-width: 1240px;
   margin: 0 auto;
@@ -94,7 +71,6 @@ main h2 {
   line-height: 1.4;
 }
 
-/* مسیر صفحه (breadcrumb): خانه / محصولات */
 main nav {
   display: flex;
   flex-wrap: wrap;
@@ -115,9 +91,6 @@ main nav a:hover {
 
 
 
-/* ==========================================================
-   ۳. هدر (چسبان) — Flexbox
-   ========================================================== */
 header {
   position: sticky;
   top: 0;
@@ -132,7 +105,7 @@ header {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* لوگو: اولین div داخل هدر */
+
 header > div:first-child a {
   font-size: 24px;
   font-weight: bold;
@@ -149,7 +122,7 @@ header nav ul {
   list-style: none;
 }
 
-/* خط زیر لینک‌ها از اول هست (شفاف) تا با active ارتفاع عوض نشود */
+
 header nav a {
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
@@ -159,14 +132,14 @@ header nav a:hover {
   color: var(--accent-color);
 }
 
-/* لینک صفحهٔ جاری */
+
 header nav a.active {
   color: var(--accent-color);
   font-weight: bold;
   border-bottom-color: var(--accent-color);
 }
 
-/* آیکن سبد خرید و عدد روی آن (position) */
+
 .cart-link {
   position: relative;
   display: inline-block;
@@ -190,11 +163,6 @@ header nav a.active {
 }
 
 
-/* ==========================================================
-   ۴. دکمه‌ها و انیمیشن نرم (transition)
-   ========================================================== */
-
-/* همهٔ عنصرهای تعاملی با تغییر نرم ۰٫۲ ثانیه‌ای عوض می‌شوند */
 a,
 button,
 .product-card,
@@ -204,7 +172,7 @@ button,
     transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* ظاهر عادی دکمه */
+
 button {
   padding: 8px 14px;
   border: none;
@@ -216,16 +184,12 @@ button {
   cursor: pointer;
 }
 
-/* وقتی موس روی دکمه است: کم‌رنگ‌تر و ۲ پیکسل بالاتر */
+
 button:hover {
   opacity: 0.85;
   transform: translateY(-2px);
 }
 
-/* لینک‌هایی که شکل دکمه دارند:
-   ۱) لینک مستقیم داخل section (مشاهده محصولات، ادامه خرید، پرداخت)
-   ۲) لینک داخل div داخل section (دو لینک صفحهٔ ثبت سفارش)
-   ۳) لینک «افزودن به سبد» در صفحهٔ جزئیات محصول */
 main section > a,
 main section > div > a,
 main div a[href="cart.html"] {
@@ -247,11 +211,6 @@ main div a[href="cart.html"]:hover {
 }
 
 
-/* ==========================================================
-   ۵. صفحهٔ اصلی
-   ========================================================== */
-
-/* --- بنر اصلی (Hero): تصویر پس‌زمینه، متن روی آن --- */
 .hero {
   position: relative;
   display: flex;
@@ -266,7 +225,7 @@ main div a[href="cart.html"]:hover {
   color: var(--white-color);
 }
 
-/* تصویر کل بنر را می‌پوشاند */
+
 .hero img {
   position: absolute;
   inset: 0;
@@ -275,7 +234,6 @@ main div a[href="cart.html"]:hover {
   object-fit: cover;
 }
 
-/* لایهٔ تیره روی تصویر تا متن خوانا باشد */
 .hero::before {
   content: "";
   position: absolute;
@@ -284,7 +242,6 @@ main div a[href="cart.html"]:hover {
   background-color: var(--overlay-color);
 }
 
-/* متن‌ها بالاتر از تصویر و لایهٔ تیره */
 .hero h1,
 .hero p,
 .hero a {
@@ -304,7 +261,7 @@ main div a[href="cart.html"]:hover {
   font-size: 18px;
 }
 
-/* --- گرید دسته‌بندی‌ها و مزایا: ۳ ستون --- */
+
 .categories-grid,
 .features-grid {
   display: grid;
@@ -342,7 +299,7 @@ main div a[href="cart.html"]:hover {
   text-align: center;
 }
 
-/* --- مزایای فروشگاه --- */
+
 .features-grid > div {
   padding: 20px;
   background-color: var(--card-bg);
@@ -369,11 +326,7 @@ main div a[href="cart.html"]:hover {
 }
 
 
-/* ==========================================================
-   ۶. کارت محصول و گرید محصولات (در همهٔ صفحه‌ها یکسان)
-   ========================================================== */
 
-/* گرید محصولات: ۴ ستون (حداکثر مجاز در سند) */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -381,7 +334,7 @@ main div a[href="cart.html"]:hover {
 }
 
 .product-card {
-  position: relative; /* تا برچسب تخفیف نسبت به کارت جا بگیرد */
+  position: relative; 
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -414,14 +367,13 @@ main div a[href="cart.html"]:hover {
   color: var(--accent-color);
 }
 
-/* توضیح کوتاه */
 .product-card p {
   margin: 0;
   font-size: 14px;
   color: var(--muted-text);
 }
 
-/* پاراگراف آخر کارت = قیمت */
+
 .product-card p:last-of-type {
   color: var(--text-color);
 }
@@ -431,19 +383,19 @@ main div a[href="cart.html"]:hover {
   font-weight: bold;
 }
 
-/* قیمت پیشین (خط‌خورده) */
+
 del {
   margin-inline-end: 8px;
   font-size: 13px;
   color: var(--muted-text);
 }
 
-/* دکمهٔ افزودن به سبد همیشه پایین کارت */
+
 .product-card button {
   margin-top: auto;
 }
 
-/* برچسب تخفیف روی گوشهٔ تصویر (position) */
+
 .discount-badge {
   position: absolute;
   top: 24px;
@@ -458,16 +410,13 @@ del {
 }
 
 
-/* ==========================================================
-   ۷. صفحهٔ محصولات: جستجو و دکمه‌های فیلتر
-   ========================================================== */
 #search {
   display: inline-block;
   max-width: 420px;
   margin-bottom: 12px;
 }
 
-/* دکمهٔ «جستجو» درست بعد از کادر جستجو */
+
 #search + button {
   margin-inline-start: 8px;
   padding: 11px 18px;
@@ -488,11 +437,7 @@ button[data-category]:hover {
 }
 
 
-/* ==========================================================
-   ۸. صفحهٔ جزئیات محصول
-   ========================================================== */
 
-/* تصویر بزرگ محصول: تنها img که مستقیم داخل div داخل section است */
 main section > div > img {
   width: 100%;
   max-width: 480px;
@@ -500,15 +445,12 @@ main section > div > img {
   border-radius: var(--radius);
 }
 
-/* قیمت: پاراگراف درست بعد از نام محصول */
+
 main section > div > h2 + p {
   font-size: 24px;
   font-weight: bold;
   color: var(--accent-color);
-}
 
-/* اختیاری: اگر به section تصویر و اطلاعات محصول
-   کلاس product-detail بدهی، دو ستونه می‌شود */
 .product-detail {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -517,9 +459,6 @@ main section > div > h2 + p {
 }
 
 
-/* ==========================================================
-   ۹. سبد خرید، خلاصهٔ سفارش و جدول‌ها
-   ========================================================== */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -539,7 +478,7 @@ th {
   font-weight: bold;
 }
 
-/* ردیف‌های سبد خرید */
+
 #cart-items td > a {
   display: inline-flex;
   align-items: center;
@@ -553,7 +492,7 @@ th {
   border-radius: var(--radius-sm);
 }
 
-/* عدد تعداد بین دکمه‌های + و - */
+
 #cart-items td > span {
   display: inline-block;
   min-width: 24px;
@@ -565,12 +504,9 @@ th {
   padding: 4px 10px;
 }
 
-/* دکمهٔ حذف: ستون آخر، قرمز */
 #cart-items td:last-child button {
   background-color: var(--discount-color);
 }
-
-/* خلاصهٔ سفارش: هر ردیف عنوان در یک سمت و مبلغ در سمت دیگر */
 main section > div > p {
   display: flex;
   justify-content: space-between;
@@ -581,16 +517,13 @@ main section > div > p {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* آخرین ردیف = مبلغ نهایی */
+
 main section > div > p:last-child {
   font-size: 18px;
   font-weight: bold;
 }
 
 
-/* ==========================================================
-   ۱۰. فرم‌ها
-   ========================================================== */
 form {
   max-width: 480px;
 }
@@ -624,7 +557,7 @@ textarea {
   resize: vertical;
 }
 
-/* گزینه‌های روش ارسال: دایره و متن کنار هم (Flexbox) */
+
 fieldset {
   margin: 0 0 16px;
   padding: 12px 16px;
@@ -649,7 +582,7 @@ fieldset label {
   font-weight: normal;
 }
 
-/* دکمهٔ ثبت سفارش */
+
 form button[type="submit"] {
   padding: 12px 28px;
   font-size: 16px;
@@ -657,9 +590,6 @@ form button[type="submit"] {
 }
 
 
-/* ==========================================================
-   ۱۱. فوتر — Grid سه‌ستونه
-   ========================================================== */
 footer {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -697,21 +627,12 @@ footer p a {
 }
 
 
-/* ==========================================================
-   ۱۲. پیام‌های خالی
-   در فاز ۱ پنهان‌اند و در فاز ۲ جاوااسکریپت آن‌ها را نشان می‌دهد.
-   ========================================================== */
 #cart-empty,
 #orders-empty {
   display: none;
 }
 
 
-/* ==========================================================
-   ۱۳. ریسپانسیو
-   ========================================================== */
-
-/* تبلت: عرض ۹۰۰ پیکسل و کمتر */
 @media (max-width: 900px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -721,20 +642,19 @@ footer p a {
     grid-template-columns: 1fr;
   }
 
-  /* جدول‌ها داخل خودشان اسکرول می‌شوند و صفحه اسکرول افقی نمی‌گیرد */
   table {
     display: block;
     overflow-x: auto;
   }
 }
 
-/* موبایل: عرض ۶۰۰ پیکسل و کمتر */
+
 @media (max-width: 600px) {
   header {
     padding: 12px 16px;
   }
 
-  /* منو زیر لوگو و آیکن سبد، تمام‌عرض */
+
   header nav {
     order: 3;
     width: 100%;
@@ -756,3 +676,52 @@ footer p a {
     grid-template-columns: 1fr;
   }
 }
+ design-and-fixing-bug
+
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+main section:first-of-type img {
+  width: 100%;
+  max-width: 900px;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-inline: auto;
+}
+
+
+section img[src*="cat-"] {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+.product-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+#cart-items img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+#cart-items td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
