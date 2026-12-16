@@ -1,3 +1,28 @@
+
+:root {
+
+  --bg-color: #f5f7fa;
+  --card-bg: #ffffff;
+  --text-color: #1f2937;
+  --muted-text: #6b7280;
+  --accent-color: #2563eb;
+  --discount-color: #dc2626;
+  --border-color: #d1d5db;
+  --white-color: #ffffff;
+  --overlay-color: rgba(15, 23, 42, 0.55);
+
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.14);
+
+
+  --font-family: Tahoma, Arial, sans-serif;
+
+
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+
 *,
 *::before,
 *::after {
@@ -6,12 +31,23 @@
 
 body {
   margin: 0;
-  padding: 0;
-  overflow-x: hidden;
   font-family: var(--font-family);
   color: var(--text-color);
   background-color: var(--bg-color);
+  line-height: 1.7;
 }
+
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -23,8 +59,44 @@ a {
   text-decoration: none;
 }
 
-header {
+main h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+main h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+main nav {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+main nav a {
+  color: var(--accent-color);
+}
+
+main nav a:hover {
+  text-decoration: underline;
+}
+
+
+
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -33,23 +105,360 @@ header {
   border-bottom: 1px solid var(--border-color);
 }
 
+
+header > div:first-child a {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
 header nav ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 20px;
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
-/* چیدمان شبکه‌ای برای بخش‌های چندستونی و کارت‌ها */
-section > div {
+
+
+header nav a {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover {
+  color: var(--accent-color);
+}
+
+
+header nav a.active {
+  color: var(--accent-color);
+  font-weight: bold;
+  border-bottom-color: var(--accent-color);
+}
+
+
+.cart-link {
+  position: relative;
+  display: inline-block;
+  font-size: 24px;
+  line-height: 1;
+}
+
+#cart-count {
+  position: absolute;
+  top: -8px;
+  left: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+
+a,
+button,
+.product-card,
+.category-card {
+  transition: color 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, opacity 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+main section > a,
+main section > div > a,
+main div a[href="cart.html"] {
+  display: inline-block;
+  margin: 0 0 8px;
+  margin-inline-end: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  font-weight: bold;
+}
+
+main section > a:hover,
+main section > div > a:hover,
+main div a[href="cart.html"]:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 360px;
+  padding: 40px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--text-color);
+  color: var(--white-color);
+}
+
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--overlay-color);
+}
+
+.hero h1,
+.hero p,
+.hero a {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  max-width: 640px;
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 40px);
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+
+.categories-grid,
+.features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* استایل جدول‌ها (سبد خرید و سفارش‌ها) */
+.category-card {
+  overflow: hidden;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.category-card a {
+  display: block;
+}
+
+.category-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.category-card h3 {
+  margin: 0;
+  padding: 14px;
+  font-size: 17px;
+  text-align: center;
+}
+
+
+.features-grid > div {
+  padding: 20px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.features-grid h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.features-grid p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+.feature-icon {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 36px;
+}
+
+
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.product-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.product-card h3 a:hover {
+  color: var(--accent-color);
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+
+.product-card p:last-of-type {
+  color: var(--text-color);
+}
+
+.product-card p:last-of-type span {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
+del {
+  margin-inline-end: 8px;
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+
+.product-card button {
+  margin-top: auto;
+}
+
+
+.discount-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--discount-color);
+  color: var(--white-color);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+#search {
+  display: inline-block;
+  max-width: 420px;
+  margin-bottom: 12px;
+}
+
+
+#search + button {
+  margin-inline-start: 8px;
+  padding: 11px 18px;
+}
+
+button[data-category] {
+  margin: 0 0 8px;
+  margin-inline-end: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+button[data-category]:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  opacity: 1;
+}
+
+
+
+main section > div > img {
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+
+main section > div > h2 + p {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-color);
+
+.product-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -69,9 +478,54 @@ th {
   font-weight: bold;
 }
 
-/* استایل فرم‌ها (صفحه پرداخت) */
-form > div {
-  margin-bottom: 14px;
+
+#cart-items td > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#cart-items img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+
+#cart-items td > span {
+  display: inline-block;
+  min-width: 24px;
+  margin: 0 8px;
+  text-align: center;
+}
+
+#cart-items button {
+  padding: 4px 10px;
+}
+
+#cart-items td:last-child button {
+  background-color: var(--discount-color);
+}
+main section > div > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+
+main section > div > p:last-child {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+form {
+  max-width: 480px;
 }
 
 label {
@@ -80,68 +534,157 @@ label {
   font-weight: bold;
 }
 
-input,
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
 select,
 textarea {
+  display: block;
   width: 100%;
+  max-width: 480px;
+  margin-bottom: 14px;
   padding: 10px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
   background-color: var(--card-bg);
   color: var(--text-color);
-}
-/* چسباندن هدر به بالای صفحه هنگام اسکرول */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  font-family: inherit;
+  font-size: 14px;
 }
 
-/* حرکت نرم برای هاور کارت‌ها و دکمه‌ها */
-article,
-button,
-a {
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+textarea {
+  resize: vertical;
 }
 
-article:hover {
-  transform: translateY(-2px);
+
+fieldset {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
 }
 
-/* فوتر مشترک */
+legend {
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+fieldset > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+fieldset label {
+  margin: 0;
+  font-weight: normal;
+}
+
+
+form button[type="submit"] {
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
 footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 40px;
-  padding: 24px 16px;
+  padding: 32px 24px;
   background-color: var(--card-bg);
   border-top: 1px solid var(--border-color);
 }
 
-footer nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+footer h3,
+footer h4 {
+  margin: 0 0 10px;
 }
 
-/* تنظیمات واکنش‌گرا برای صفحه‌های کوچک‌تر */
-@media (max-width: 768px) {
+footer p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--muted-text);
+}
+
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer li {
+  margin-bottom: 6px;
+}
+
+footer a:hover,
+footer p a {
+  color: var(--accent-color);
+}
+
+
+#cart-empty,
+#orders-empty {
+  display: none;
+}
+
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+
+@media (max-width: 600px) {
   header {
     padding: 12px 16px;
   }
 
-  section > div {
+
+  header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  main {
+    padding: 16px 14px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .products-grid,
+  .categories-grid,
+  .features-grid,
+  footer {
     grid-template-columns: 1fr;
   }
 }
-/* قانون عمومی برای مهار اندازه همه عکس‌ها */
+ design-and-fixing-bug
+
+
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* بنر اصلی صفحه خانه */
 main section:first-of-type img {
   width: 100%;
   max-width: 900px;
@@ -151,7 +694,7 @@ main section:first-of-type img {
   margin-inline: auto;
 }
 
-/* عکس‌های بخش دسته‌بندی‌ها */
+
 section img[src*="cat-"] {
   width: 100%;
   height: 180px;
@@ -159,7 +702,7 @@ section img[src*="cat-"] {
   border-radius: 8px;
 }
 
-/* عکس‌های کارت‌های محصول در صفحه خانه و محصولات */
+
 .product-card img {
   width: 100%;
   height: 210px;
@@ -167,7 +710,7 @@ section img[src*="cat-"] {
   border-radius: 8px;
 }
 
-/* عکس‌های کوچک داخل جدول سبد خرید */
+
 #cart-items img {
   width: 72px;
   height: 72px;
@@ -181,3 +724,4 @@ section img[src*="cat-"] {
   align-items: center;
   gap: 10px;
 }
+

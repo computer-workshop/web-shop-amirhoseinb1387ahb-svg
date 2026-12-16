@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>دوربین فیلم‌برداری ۴K سونی | ریوا</title>
- feat/connect-css
-  <link rel="stylesheet" href="css/variables.css">
+
+  
+<link rel="icon" href="images/logo.png">
+
+
+
   <link rel="stylesheet" href="css/style.css">
 
-main
+
 </head>
 
 <body>
@@ -22,14 +26,14 @@ main
     <nav>
       <ul>
         <li><a href="index.html">خانه</a></li>
-        <li><a href="products.html">محصولات</a></li>
+        <li><a href="products.html"  class="active">محصولات</a></li>
         <li><a href="cart.html">سبد خرید</a></li>
         <li><a href="orders.html">سفارش‌های من</a></li>
       </ul>
     </nav>
 
     <div>
-      <a href="cart.html">
+      <a href="cart.html" class="cart-link">
         <span>🛒</span>
         <span id="cart-count">0</span>
       </a>
@@ -115,34 +119,46 @@ main
     <section>
       <h2>محصولات مشابه</h2>
 
-      <div>
-        <article>
+      <div class="products-grid">
+        <article class="product-card" data-id="2" data-category="lighting">
+          <span class="discount-badge">16٪ تخفیف</span>
           <a href="product.html">
             <img src="images/product-2.jpg" alt="نور استودیویی LED ۲۰۰ وات">
           </a>
           <h3><a href="product.html">نور استودیویی LED ۲۰۰ وات</a></h3>
           <p>نور پیوسته با دقت رنگ بالا برای ضبط تصویر در استودیو و فضای بسته.</p>
-          <p><span>۱۸,۵۰۰,۰۰۰ تومان</span></p>
+          <p>
+            <del>۲۲,۰۰۰,۰۰۰ تومان</del>
+            <span>۱۸,۵۰۰,۰۰۰ تومان</span>
+          </p>
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="3" data-category="editing">
+          <span class="discount-badge">۲۰٪ تخفیف</span>
           <a href="product.html">
             <img src="images/product-3.jpg" alt="میکروفون بی‌سیم یقه‌ای">
           </a>
           <h3><a href="product.html">میکروفون بی‌سیم یقه‌ای</a></h3>
           <p>صدابرداری شفاف و کم‌نویز برای مصاحبه، ولاگ و تولید ویدیو.</p>
-          <p><span>۹,۲۰۰,۰۰۰ تومان</span></p>
+          <p>
+            <del>۱۱,۵۰۰,۰۰۰ تومان</del>
+            <span>۹,۲۰۰,۰۰۰ تومان</span>
+          </p>
           <button type="button">افزودن به سبد</button>
         </article>
 
-        <article>
+        <article class="product-card" data-id="4" data-category="filming">
+          <span class="discount-badge">۲۰٪ تخفیف</span>
           <a href="product.html">
-            <img src="images/product-4.jpg" alt="سه‌پایه هیدرولیک فیلم‌برداری">
+            <img src="images/product-4.jpg" alt="سه‌پایه هیدرولیک حرفه‌ای">
           </a>
           <h3><a href="product.html">سه‌پایه هیدرولیک حرفه‌ای</a></h3>
           <p>حرکات نرم و روان دوربین برای پان‌کردن و تیلت در صحنه‌های ویدیویی.</p>
-          <p><span>۱۲,۸۰۰,۰۰۰ تومان</span></p>
+          <p>
+            <Del>۱۶,۰۰۰,۰۰۰ تومان</Del>
+            <span>۱۲,۸۰۰,۰۰۰ تومان</span>
+          </p>
           <button type="button">افزودن به سبد</button>
         </article>
       </div>
@@ -167,6 +183,11 @@ main
 
     <div>
       <p>تمامی حقوق برای فروشگاه ریوا محفوظ است.</p>
+       <p>طراح و توسعه‌دهنده:امیرحسین براتی</p>
+        <p>شمارهٔ دانشجویی: 405521135</p>
+   <p>
+    <a href="https://github.com/computer-workshop/web-shop-amirhoseinb1387ahb-svg" target="_blank" rel="noopener">صفحهٔ گیت‌هاب</a>
+   </p>
     </div>
   </footer>
 </body>

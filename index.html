@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ریوا | تجهیزات فیلم‌برداری، نورپردازی و تدوین</title>
-  <link rel="stylesheet" href="css/variables.css">
+
+<link rel="icon" href="images/logo.png">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -18,7 +20,7 @@
 
     <nav>
       <ul>
-        <li><a href="index.html">خانه</a></li>
+        <li><a href="index.html" class="active">خانه</a></li>
         <li><a href="products.html">محصولات</a></li>
         <li><a href="cart.html">سبد خرید</a></li>
         <li><a href="orders.html">سفارش‌های من</a></li>
@@ -26,7 +28,7 @@
     </nav>
 
     <div>
-      <a href="cart.html">
+      <a href="cart.html" class="cart-link">
         <span>🛒</span>
         <span id="cart-count">0</span>
       </a>
@@ -34,7 +36,7 @@
   </header>
 
   <main>
-    <section>
+    <section class="hero">
       <h1>تجهیزات حرفه‌ای فیلم‌برداری، نورپردازی و تدوین در ریوا</h1>
       <p>هر آنچه برای تولید محتوای باکیفیت، تصویربرداری دقیق و تدوین سریع نیاز دارید.</p>
       <a href="products.html">مشاهده محصولات</a>
@@ -44,66 +46,167 @@
     <section>
       <h2>دسته‌بندی محصولات</h2>
 
-      <div data-category="filming">
-        <a href="products.html">
-          <img src="images/cat-filming.jpg" alt="دسته‌بندی تجهیزات فیلم‌برداری">
-          <h3>تجهیزات فیلم‌برداری</h3>
-        </a>
-      </div>
+      <!-- کانتینر گرید دسته‌بندی‌ها -->
+      <div class="categories-grid">
+        <div class="category-card" data-category="filming">
+          <a href="products.html">
+            <img src="images/cat-filming.jpg" alt="دسته‌بندی تجهیزات فیلم‌برداری">
+            <h3>تجهیزات فیلم‌برداری</h3>
+          </a>
+        </div>
 
-      <div data-category="lighting">
-        <a href="products.html">
-          <img src="images/cat-lighting.jpg" alt="دسته‌بندی نورپردازی استودیو">
-          <h3>نورپردازی استودیو</h3>
-        </a>
-      </div>
+        <div  class="category-card" data-category="lighting">
+          <a href="products.html">
+            <img src="images/cat-lighting.jpg" alt="دسته‌بندی نورپردازی استودیو">
+            <h3>نورپردازی استودیو</h3>
+          </a>
+        </div>
 
-      <div data-category="editing">
-        <a href="products.html">
-          <img src="images/cat-editing.jpg" alt="دسته‌بندی تجهیزات تدوین و صدا">
-          <h3>تجهیزات تدوین و صدا</h3>
-        </a>
+        <div  class="category-card" data-category="editing">
+          <a href="products.html">
+            <img src="images/cat-editing.jpg" alt="دسته‌بندی تجهیزات تدوین و صدا">
+            <h3>تجهیزات تدوین و صدا</h3>
+          </a>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>پیشنهادهای ویژه ریوا</h2>
 
-      <article class="product-card" data-id="1" data-category="filming">
-        <img src="images/prod-gimbal.jpg" alt="لرزش‌گیر حرفه‌ای دوربین">
-        <h3>لرزش‌گیر ۳ محوره دوربین (گیمبال)</h3>
-        <p>قیمت اصلی: ۱۸,۵۰۰,۰۰۰ تومان</p>
-        <p>قیمت ویژه: ۱۵,۹۰۰,۰۰۰ تومان</p>
-        <a href="products.html">مشاهده محصول</a>
-      </article>
+      <!-- کانتینر گرید پیشنهادهای ویژه -->
+      <div class="products-grid">
+        <article class="product-card" data-id="1" data-category="filming">
+          <span class="discount-badge">15٪ تخفیف</span>
+          <a href="product.html">
+            <img src="images/product-1.jpg" alt="دوربین فیلم‌برداری ۴K سونی">
+          </a>
+          <h3><a href="product.html">دوربین فیلم‌برداری ۴K سونی</a></h3>
+          <p>مناسب تولید محتوای حرفه‌ای، مستند و ضبط ویدیو با فوکوس سریع.</p>
+          <p>
+            <del>۱۰۰,۰۰۰,۰۰۰ تومان</del>
+            <span>۸۵,۰۰۰,۰۰۰ تومان</span>
+          </p>
+          <button type="button">افزودن به سبد</button>
+        </article>
 
-      <article class="product-card" data-id="2" data-category="lighting">
-        <img src="images/prod-panel-light.jpg" alt="پنل نورپردازی LED استودیو">
-        <h3>پنل نورپردازی دوال‌کالر LED</h3>
-        <p>قیمت اصلی: ۱۲,۴۰۰,۰۰۰ تومان</p>
-        <p>قیمت ویژه: ۱۰,۲۰۰,۰۰۰ تومان</p>
-        <a href="products.html">مشاهده محصول</a>
-      </article>
+        <article class="product-card" data-id="2" data-category="lighting">
+          <span class="discount-badge">16٪ تخفیف</span>
+          <a href="product.html">
+            <img src="images/product-2.jpg" alt="نور استودیویی LED ۲۰۰ وات">
+          </a>
+          <h3><a href="product.html">نور استودیویی LED ۲۰۰ وات</a></h3>
+          <p>نور پیوسته با دقت رنگ بالا برای ضبط تصویر در استودیو و فضای بسته.</p>
+          <p>
+            <del>۲۲,۰۰۰,۰۰۰ تومان</del>
+            <span>۱۸,۵۰۰,۰۰۰ تومان</span>
+          </p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+
+        <article class="product-card" data-id="3" data-category="editing">
+          <span class="discount-badge">۲۰٪ تخفیف</span>
+          <a href="product.html">
+            <img src="images/product-3.jpg" alt="میکروفون بی‌سیم یقه‌ای">
+          </a>
+          <h3><a href="product.html">میکروفون بی‌سیم یقه‌ای</a></h3>
+          <p>صدابرداری شفاف و کم‌نویز برای مصاحبه، ولاگ و تولید ویدیو.</p>
+          <p>
+            <del>۱۱,۵۰۰,۰۰۰ تومان</del>
+            <span>۹,۲۰۰,۰۰۰ تومان</span>
+          </p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+
+        <article class="product-card" data-id="4" data-category="filming">
+          <span class="discount-badge">۲۰٪ تخفیف</span>
+          <a href="product.html">
+            <img src="images/product-4.jpg" alt="سه‌پایه هیدرولیک حرفه‌ای">
+          </a>
+          <h3><a href="product.html">سه‌پایه هیدرولیک حرفه‌ای</a></h3>
+          <p>حرکات نرم و روان دوربین برای پان‌کردن و تیلت در صحنه‌های ویدیویی.</p>
+          <p>
+            <Del>۱۶,۰۰۰,۰۰۰ تومان</Del>
+            <span>۱۲,۸۰۰,۰۰۰ تومان</span>
+          </p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+      </div>
     </section>
+      <section>
+  <h2>محصولات ویژه</h2>
+
+  <div class="products-grid">
+    <article class="product-card" data-id="5" data-category="lighting">
+          <a href="product.html">
+            <img src="images/product-5.jpg" alt="سافت‌باکس ۹۰ سانتی‌متری">
+          </a>
+          <h3><a href="product.html">سافت‌باکس ۹۰ سانتی‌متری</a></h3>
+          <p>نرم‌کننده نور برای ایجاد روشنایی یکنواخت و سایه‌های ملایم.</p>
+          <p><span>۴,۳۰۰,۰۰۰ تومان</span></p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+
+        <article class="product-card" data-id="6" data-category="filming">
+          <a href="product.html">
+            <img src="images/product-6.jpg" alt="مانیتور ۷ اینچی فیلم‌برداری">
+          </a>
+          <h3><a href="product.html">مانیتور ۷ اینچی فیلم‌برداری</a></h3>
+          <p>نمایش دقیق تصویر با ابزارهای کمکی فوکوس و نورسنجی حین ضبط.</p>
+          <p><span>۱۴,۶۰۰,۰۰۰ تومان</span></p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+
+        <article class="product-card" data-id="7" data-category="editing">
+          <a href="product.html">
+            <img src="images/product-7.jpg" alt="مانیتورینگ صدا استودیویی">
+          </a>
+          <h3><a href="product.html">مانیتورینگ صدا استودیویی</a></h3>
+          <p>بازپخش دقیق و متعادل صدا برای تدوین، میکس و اصلاح صدا.</p>
+          <p><span>۲۲,۰۰۰,۰۰۰ تومان</span></p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+
+        <article class="product-card" data-id="8" data-category="editing">
+          <a href="product.html">
+            <img src="images/product-8.jpg" alt="کارت حافظه پرسرعت ۲۵۶ گیگ">
+          </a>
+          <h3><a href="product.html">کارت حافظه پرسرعت ۲۵۶ گیگ</a></h3>
+          <p>مناسب ضبط ویدیوهای باکیفیت و انتقال سریع فایل‌ها به سیستم تدوین.</p>
+          <p><span>۶,۷۰۰,۰۰۰ تومان</span></p>
+          <button type="button">افزودن به سبد</button>
+        </article>
+    
+
+  </div>
+</section>
 
     <section>
       <h2>چرا ریوا؟</h2>
 
-      <div>
-        <h3>ضمانت اصالت و سلامت کالا</h3>
-        <p>تمامی دوربین‌ها، نورها و تجهیزات تدوین با گارانتی معتبر و تست کامل تحویل داده می‌شوند.</p>
-      </div>
+   
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🛡️</span>
+  
+          <h3>ضمانت اصالت و سلامت کالا</h3>
+          <p>تمامی دوربین‌ها، نورها و تجهیزات تدوین با گارانتی معتبر و تست کامل تحویل داده می‌شوند.</p>
+        </div>
 
-      <div>
-        <h3>مشاوره تخصصی انتخاب تجهیزات</h3>
-        <p>پیش از خرید، دقیقاً متناسب با نوع پروژه و بودجه‌تان بهترین گزینه را انتخاب کنید.</p>
-      </div>
+        <div class="feature-item">
+          <span class="feature-icon">💬</span>
+          <h3>مشاوره تخصصی انتخاب تجهیزات</h3>
+          <p>پیش از خرید، دقیقاً متناسب با نوع پروژه و بودجه‌تان بهترین گزینه را انتخاب کنید.</p>
+        </div>
 
-      <div>
-        <h3>ارسال سریع و ایمن</h3>
-        <p>بسته‌بندی ضربه‌گیر استاندارد و ارسال سریع برای فیلم‌برداران و تدوینگران سراسر کشور.</p>
+        <div class="feature-item">
+          <span class="feature-icon">🚚</span>
+          <h3>ارسال سریع و ایمن</h3>
+          <p>بسته‌بندی ضربه‌گیر استاندارد و ارسال سریع برای فیلم‌برداران و تدوینگران سراسر کشور.</p>
+        </div>
       </div>
     </section>
+  
   </main>
 
   <footer>
@@ -124,6 +227,11 @@
 
     <div>
       <p>تمامی حقوق برای فروشگاه ریوا محفوظ است.</p>
+       <p>طراح و توسعه‌دهنده:امیرحسین براتی</p>
+        <p>شمارهٔ دانشجویی: 405521135</p>
+   <p>
+    <a href="https://github.com/computer-workshop/web-shop-amirhoseinb1387ahb-svg" target="_blank" rel="noopener">صفحهٔ گیت‌هاب</a>
+   </p>
     </div>
   </footer>
 </body>
