@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 
- main
+
 </head>
 
 <body>
@@ -23,7 +23,7 @@
       </a>
     </div>
 
-    <nav>
+    <nav id="nav-main">
       <ul>
         <li><a href="index.html">خانه</a></li>
         <li><a href="products.html"  class="active">محصولات</a></li>
@@ -31,12 +31,13 @@
         <li><a href="orders.html">سفارش‌های من</a></li>
       </ul>
     </nav>
-
+   <button type="button" id="toggle-menu" aria-label="منو">☰</button>
     <div>
       <a href="cart.html" class="cart-link">
         <span>🛒</span>
         <span id="cart-count">0</span>
       </a>
+    
     </div>
   </header>
 
@@ -191,5 +192,6 @@
    </p>
     </div>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>

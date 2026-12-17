@@ -676,7 +676,7 @@ footer p a {
     grid-template-columns: 1fr;
   }
 }
- design-and-fixing-bug
+
 
 
 img {
@@ -723,5 +723,31 @@ section img[src*="cat-"] {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+}
+
+#toggle-menu {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  #toggle-menu {
+    display: block;    
+        
+  }
+
+  #nav-main {
+    display: none;       
+    width: 100%;            
+    order: 3;             
+  }
+
+  #nav-main.active {
+    display: block;        
+  }
+
+  #nav-main ul {
+    flex-direction: column; 
+  }
 }
 
