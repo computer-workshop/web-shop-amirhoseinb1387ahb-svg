@@ -725,28 +725,28 @@ section img[src*="cat-"] {
   gap: 10px;
 }
 
-#toggle-menu {
+#menu-toggle {
   display: none;
 }
 
 
 @media (max-width: 768px) {
-  #toggle-menu {
+  #menu-toggle {
     display: block;    
         
   }
 
-  #nav-main {
+  #mmain-nav {
     display: none;       
     width: 100%;            
     order: 3;             
   }
 
-  #nav-main.active {
+  #mmain-nav.active {
     display: block;        
   }
 
-  #nav-main ul {
+  #mmain-nav ul {
     flex-direction: column; 
   }
 }

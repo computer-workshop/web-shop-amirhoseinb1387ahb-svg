@@ -1,6 +1,6 @@
 
-const menuBtn = document.querySelector("#toggle-menu");
-const navMain = document.querySelector("#nav-main");
+const menuBtn = document.querySelector("#menu-toggle");
+const navMain = document.querySelector("#mmain-nav");
 
 
 const changeMenu = () => {
