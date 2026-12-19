@@ -47,5 +47,9 @@ const saveCart = (cart) => {
   updateCartCount();
 };
 
+// قیمت را با جداکننده و ارقام فارسی و کلمهٔ تومان برمی‌گرداند
+const formatPrice = (price) => {
+  return new Intl.NumberFormat("fa-IR").format(price) + " تومان";
+};
 // با باز شدن هر صفحه، عدد آیکن از روی سبد ذخیره‌شده پر می‌شود
 updateCartCount();
