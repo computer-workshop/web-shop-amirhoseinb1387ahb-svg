@@ -66,7 +66,7 @@ const addProduct = (product, qty) => {
   saveCart(cart);
 };
 
-// ذخیرهٔ محصولی که کاربر روی آن کلیک کرده
+
 const saveSelectedProduct = (product) => {
   localStorage.setItem("selectedProduct", JSON.stringify(product));
 };

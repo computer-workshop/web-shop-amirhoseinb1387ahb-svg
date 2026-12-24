@@ -18,7 +18,7 @@ if (product !== null) {
   const description = descSection.querySelector("p");
   const qtyInput = document.querySelector("#quantity-input");
 
-  // پر کردن صفحه با اطلاعات محصول
+
   title.textContent = product.name;
   crumbs[2].textContent = product.name;
   image.setAttribute("src", product.image);
