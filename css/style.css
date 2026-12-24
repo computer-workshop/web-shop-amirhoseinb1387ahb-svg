@@ -751,3 +751,6 @@ section img[src*="cat-"] {
   }
 }
 
+.hidden {
+  display: none;
+}
